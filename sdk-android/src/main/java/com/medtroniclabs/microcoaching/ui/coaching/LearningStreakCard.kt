@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.medtroniclabs.microcoaching.R
@@ -58,6 +60,7 @@ import com.medtroniclabs.microcoaching.domain.streak.StreakDayStatus
 import com.medtroniclabs.microcoaching.ui.theme.CoachingTheme
 import com.medtroniclabs.microcoaching.ui.theme.blendOver
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.util.Locale
 
 /**
@@ -325,13 +328,29 @@ private fun Modifier.dashedCircle(color: Color): Modifier = drawBehind {
     )
 }
 
+/**
+ * Formats the missed day in the SDK's language (LEAP-162), e.g. "৮ ডিসেম্বর,
+ * মঙ্গলবার" in Bangla. The locale comes from the context [SdkLocaleHelper]
+ * wraps the UI in, not [Locale.getDefault] (the phone's language, which the
+ * app's own language setting doesn't change). [DecimalStyle] gives the
+ * locale's digits; java.time uses ASCII digits otherwise.
+ */
+@Composable
+private fun missedDayFormatter(): DateTimeFormatter {
+    val locale = ConfigurationCompat.getLocales(LocalContext.current.resources.configuration)[0]
+        ?: Locale.getDefault()
+    return DateTimeFormatter
+        .ofPattern(stringResource(R.string.learning_streak_missed_date_pattern), locale)
+        .withDecimalStyle(DecimalStyle.of(locale))
+}
+
 @Composable
 private fun nudgeText(streak: LearningStreak): String = when {
     streak.isNewLearner -> stringResource(R.string.learning_streak_msg_new)
     streak.isTodayPending -> stringResource(R.string.learning_streak_msg_pending)
     streak.lastMissedDay != null -> stringResource(
         R.string.learning_streak_msg_missed,
-        streak.lastMissedDay.format(DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault())),
+        streak.lastMissedDay.format(missedDayFormatter()),
     )
     else -> stringResource(R.string.learning_streak_msg_keep_going)
 }

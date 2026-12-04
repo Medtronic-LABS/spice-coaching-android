@@ -468,17 +468,20 @@
     <string name="coaching_section_learning_library">শিক্ষা লাইব্রেরি</string>
     <!-- LEAP-133. Draft translation — pending product review. -->
     <string name="learning_library_show_all">সব দেখুন (%1$d)</string>
-    <!-- SK learning-streak card (LEAP-132). Draft translations — pending product review. -->
+    <!-- SK learning-streak card (LEAP-132). Title, subtitle and missed message
+         reviewed in LEAP-162; the rest are still draft translations. -->
     <plurals name="learning_streak_title">
-        <item quantity="one">%d দিনের শেখার স্ট্রিক</item>
-        <item quantity="other">%d দিনের শেখার স্ট্রিক</item>
+        <item quantity="one">%d দিনের শেখার ধারাবাহিকতা</item>
+        <item quantity="other">%d দিনের শেখার ধারাবাহিকতা</item>
     </plurals>
-    <string name="learning_streak_subtitle">গত %2$d শেখার দিনের মধ্যে %1$d দিন আপনি শিখেছেন</string>
+    <string name="learning_streak_subtitle">গত %2$dটি নির্ধারিত শেখার দিনের মধ্যে আপনি %1$d দিন অংশ নিয়েছেন।</string>
     <string name="learning_streak_today">আজ</string>
     <string name="learning_streak_rest_day">বিশ্রামের দিন</string>
     <string name="learning_streak_msg_new">আপনার শেখার স্ট্রিক শুরু করুন! আজ একটি প্রশিক্ষণ ভিডিও, রিফ্রেশার বা মডিউল শেষ করুন।</string>
     <string name="learning_streak_msg_pending">স্ট্রিক ধরে রাখতে আজ একটি প্রশিক্ষণ ভিডিও, রিফ্রেশার বা মডিউল শেষ করুন।</string>
-    <string name="learning_streak_msg_missed">%1$s মিস করেছেন। স্ট্রিক বাড়াতে প্রতিদিন একটু করে শিখুন।</string>
+    <string name="learning_streak_msg_missed">%1$s আপনি শেখা মিস করেছেন। শেখার ধারাবাহিকতা বজায় রাখতে প্রতিদিন অল্প করে শিখুন।</string>
+    <!-- java.time pattern for the missed day in learning_streak_msg_missed, e.g. ৮ ডিসেম্বর, মঙ্গলবার -->
+    <string name="learning_streak_missed_date_pattern" translatable="false">d MMMM, EEEE</string>
     <string name="learning_streak_msg_keep_going">দারুণ! স্ট্রিক বাড়াতে প্রতিদিন শিখতে থাকুন।</string>
     <string name="learning_streak_cd_done">%1$s, শিখেছেন</string>
     <string name="learning_streak_cd_missed">%1$s, মিস হয়েছে</string>
