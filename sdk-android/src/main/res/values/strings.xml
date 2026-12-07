@@ -492,6 +492,8 @@
     <string name="learning_streak_msg_new">Start your learning streak! Finish a training video, refresher or module today.</string>
     <string name="learning_streak_msg_pending">Finish a training video, refresher or module today to keep your streak going.</string>
     <string name="learning_streak_msg_missed">Missed %1$s. Learn a little every day to keep your streak growing.</string>
+    <!-- java.time pattern for the missed day in learning_streak_msg_missed, e.g. Tue 8 Dec -->
+    <string name="learning_streak_missed_date_pattern" translatable="false">EEE d MMM</string>
     <string name="learning_streak_msg_keep_going">Great work! Keep learning every day to grow your streak.</string>
     <string name="learning_streak_cd_done">%1$s, learned</string>
     <string name="learning_streak_cd_missed">%1$s, missed</string>
